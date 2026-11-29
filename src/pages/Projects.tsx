@@ -41,14 +41,55 @@ function formatDate(dateString: string): string {
   return `${Math.floor(diffDays / 365)} years ago`;
 }
 
+const featuredProjects = [
+  {
+    name: 'NeuroHire',
+    summary: 'Screen résumés against a job description with a local AI model, then export the results to CSV.',
+    source: 'https://github.com/samranjithpaul/NeuroHire',
+  },
+  {
+    name: 'Ephemeral Chat',
+    summary: 'Join a room by link and exchange messages in real time.',
+    demo: 'https://ephemeral-chat-0ejy.onrender.com',
+    source: 'https://github.com/samranjithpaul/ephemeral-chat',
+  },
+  {
+    name: 'Ketti Melam Artz',
+    summary: 'Turn a photo into a numbered diamond-painting pattern directly in your browser.',
+    demo: 'https://tessera-studio-samranjithpauls-projects.vercel.app/',
+  },
+];
+
 export default function Projects() {
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
-  const [showProjects, setShowProjects] = useState(false);
   const { repos, loading, error, refetch } = useGitHubStarred();
+
+  const visibleRepos = repos.filter(repo => repo.name.toLowerCase() !== 'ascii-folio');
 
   return (
     <div className="space-y-6 sm:space-y-8 md:space-y-6 lg:space-y-8 animate-fade-in">
-      {/* Command Output Header */}
+      <section aria-labelledby="featured-projects" className="space-y-4">
+        <h1 id="featured-projects" className="text-xl font-semibold text-terminal-accent">Featured projects</h1>
+        <div className="grid gap-3 lg:grid-cols-3">
+          {featuredProjects.map(project => (
+            <article key={project.name} className="flex flex-col gap-3 rounded border border-terminal-border p-4">
+              <h2 className="font-semibold text-terminal-accent">{project.name}</h2>
+              <p className="flex-1 text-sm leading-relaxed text-terminal-text">{project.summary}</p>
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                {project.demo && (
+                  <a className="text-terminal-accent underline" href={project.demo} aria-label={`Open ${project.name} live demo`}>Live demo</a>
+                )}
+                {project.source ? (
+                  <a className="text-terminal-text underline" href={project.source} aria-label={`View ${project.name} source on GitHub`}>Source code</a>
+                ) : (
+                  <span className="text-terminal-text-dim">Private repository</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <h2 className="text-lg font-semibold text-terminal-accent">GitHub stars</h2>
       <div className="flex items-center gap-2 text-terminal-text-dim text-xs sm:text-sm lg:text-base mb-6 sm:mb-8 md:mb-6 lg:mb-8">
         <span className="text-terminal-accent">sam@terminal</span>
         <span className="text-terminal-accent">$</span>
@@ -57,12 +98,12 @@ export default function Projects() {
           delay={50}
           showCursor={false}
           enableSound={false}
-          onComplete={() => setTimeout(() => setShowProjects(true), 300)}
+
         />
       </div>
 
       {/* Loading State */}
-      {showProjects && loading && (
+      {loading && (
         <div className="flex items-center gap-3 pl-3 sm:pl-4 lg:pl-8 text-terminal-text-dim">
           <Loader2 className="w-4 h-4 lg:w-5 lg:h-5 animate-spin text-terminal-accent" />
           <span className="text-xs sm:text-sm lg:text-lg">Fetching starred repositories...</span>
@@ -70,7 +111,7 @@ export default function Projects() {
       )}
 
       {/* Error State */}
-      {showProjects && error && !loading && (
+      {error && !loading && (
         <div className="pl-3 sm:pl-4 lg:pl-8 space-y-4">
           <div className="text-red-400 text-xs sm:text-sm lg:text-lg">
             Error: {error}
@@ -89,12 +130,12 @@ export default function Projects() {
       )}
 
       {/* Repository Listing */}
-      {showProjects && !loading && !error && (
+      {!loading && !error && (
         <div className="space-y-5 sm:space-y-6 md:space-y-4 lg:space-y-6 xl:space-y-8 pl-3 sm:pl-4 lg:pl-8">
           <div className="flex items-center justify-between">
             <div className="text-terminal-text-dim text-xs sm:text-sm lg:text-lg xl:text-xl">
               <TypeWriter
-                text={`total ${repos.length} starred repositories`}
+                text={`total ${visibleRepos.length} starred repositories`}
                 delay={30}
                 showCursor={false}
                 enableSound={false}
@@ -112,7 +153,7 @@ export default function Projects() {
             </button>
           </div>
 
-          {repos.map((repo) => {
+          {visibleRepos.map((repo) => {
             const isExpanded = expandedProject === repo.id;
 
             return (
