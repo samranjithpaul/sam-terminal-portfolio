@@ -43,6 +43,12 @@ function formatDate(dateString: string): string {
 
 const featuredProjects = [
   {
+    name: 'AI Time Capsule',
+    summary: 'Write a private message that unlocks later, with scheduled email and Telegram delivery.',
+    demo: 'https://ai-time-capsule-wine.vercel.app/',
+    source: 'https://github.com/samranjithpaul/AI-Time-Capsule',
+  },
+  {
     name: 'NeuroHire',
     summary: 'Screen résumés against a job description with a local AI model, then export the results to CSV.',
     source: 'https://github.com/samranjithpaul/NeuroHire',
