@@ -58,6 +58,11 @@ const featuredProjects = [
     summary: 'Turn a photo into a numbered diamond-painting pattern directly in your browser.',
     demo: 'https://tessera-studio-samranjithpauls-projects.vercel.app/',
   },
+  {
+    name: 'Tap to Reveal',
+    summary: 'Choose an animated scene and share a link. Visitors tap the scene to reveal a scannable QR code.',
+    demo: 'https://tap-the-tree.vercel.app/',
+  },
 ];
 
 export default function Projects() {
@@ -70,7 +75,7 @@ export default function Projects() {
     <div className="space-y-6 sm:space-y-8 md:space-y-6 lg:space-y-8 animate-fade-in">
       <section aria-labelledby="featured-projects" className="space-y-4">
         <h1 id="featured-projects" className="text-xl font-semibold text-terminal-accent">Featured projects</h1>
-        <div className="grid gap-3 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {featuredProjects.map(project => (
             <article key={project.name} className="flex flex-col gap-3 rounded border border-terminal-border p-4">
               <h2 className="font-semibold text-terminal-accent">{project.name}</h2>
